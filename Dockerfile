@@ -1,5 +1,5 @@
 # Manifest-list digest resolved from the official Docker registry. Update with review and image scans.
-FROM node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df AS build
+FROM node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS build
 ARG SIEPMU_BUILD_REVISION=unknown
 ARG SIEPMU_BUILD_TIMESTAMP=unknown
 WORKDIR /build
@@ -13,7 +13,7 @@ RUN npm ci --ignore-scripts --no-audit --no-fund \
 
 # The dependency-free runtime needs Node only. Keep build tooling out of the
 # shipped image and pin the independently resolved official Alpine manifest.
-FROM node:24.19.0-alpine3.24@sha256:d32cdf619f63fe0471182d08996dd516c6275bb5fd31ae06e55a570bd9e1ad43
+FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f
 ARG SIEPMU_BUILD_REVISION=unknown
 ARG SIEPMU_BUILD_TIMESTAMP=unknown
 LABEL org.opencontainers.image.revision=$SIEPMU_BUILD_REVISION \
